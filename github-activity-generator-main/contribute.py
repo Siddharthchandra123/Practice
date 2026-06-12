@@ -4,8 +4,10 @@ import os
 from datetime import datetime
 from datetime import timedelta
 from random import randint
-from subprocess import Popen
+import subprocess
 import sys
+
+NUM = None
 
 
 def main(def_args=sys.argv[1:]):
@@ -64,7 +66,7 @@ def contribute(date):
 
 
 def run(commands):
-    Popen(commands).wait()
+    subprocess.run(commands, check=True)
 
 
 def message(date):
@@ -77,6 +79,14 @@ def contributions_per_day(args):
         max_c = 20
     if max_c < 1:
         max_c = 1
+    if NUM is not None:
+        override_max = NUM
+        if override_max > 20:
+            override_max = 20
+        if override_max < 1:
+            override_max = 1
+        if override_max < max_c:
+            max_c = override_max
     return randint(1, max_c)
 
 
